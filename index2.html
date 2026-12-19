@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GG Games</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #3d3228;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, #ffffff 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, #fff8ee 0%, transparent 40%),
+        linear-gradient(160deg, #f5ecdd 0%, #e8d9c0 50%, #f9f4ea 100%);
+      background-attachment: fixed;
+    }
+
+    /* Glossy glass navbar */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+      box-shadow: 0 8px 32px rgba(120, 90, 50, 0.12);
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #8a6a3e, #c9a46a);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    nav ul { display: flex; gap: 28px; list-style: none; }
+    nav a {
+      text-decoration: none;
+      color: #5c4a36;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #b08a4f; }
+
+    section { padding: 90px 6%; }
+
+    /* Glass panel with gloss shine */
+    .glass {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,255,255,0.75), rgba(255,255,255,0.35));
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(120, 90, 50, 0.15), inset 0 1px 0 rgba(255,255,255,1);
+    }
+    .glass::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 45%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), transparent);
+      pointer-events: none;
+    }
+
+    /* Home */
+    .hero {
+      min-height: 80vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    .hero-box { padding: 70px 50px; max-width: 800px; }
+    .hero h1 {
+      font-size: 3.4rem;
+      color: #4a3b2a;
+      margin-bottom: 18px;
+    }
+    .hero p { font-size: 1.15rem; line-height: 1.6; margin-bottom: 30px; color: #6b5a45; }
+    .btn {
+      display: inline-block;
+      padding: 14px 34px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      background: linear-gradient(135deg, #d4b483, #a6824f);
+      color: #fff;
+      box-shadow: 0 10px 25px rgba(166, 130, 79, 0.4), inset 0 1px 0 rgba(255,255,255,0.5);
+      transition: transform 0.2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+
+    h2.title {
+      font-size: 2.2rem;
+      color: #4a3b2a;
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    /* Search */
+    .search-box { padding: 40px; }
+    .search-input {
+      width: 100%;
+      padding: 16px 22px;
+      font-size: 1.05rem;
+      border-radius: 50px;
+      border: 1px solid rgba(166, 130, 79, 0.4);
+      background: rgba(255,255,255,0.8);
+      color: #3d3228;
+      outline: none;
+      box-shadow: inset 0 2px 6px rgba(120,90,50,0.08);
+      margin-bottom: 28px;
+    }
+    .search-input:focus { border-color: #b08a4f; box-shadow: 0 0 0 4px rgba(201,164,106,0.25); }
+
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 22px;
+    }
+    .game-card { padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .game-card h3 { color: #4a3b2a; font-size: 1.2rem; }
+    .meta { font-size: 0.85rem; color: #8a7457; }
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      margin-right: 6px;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(201,164,106,0.2);
+      color: #7a5c31;
+    }
+    .game-card p { font-size: 0.95rem; line-height: 1.5; color: #5c4a36; }
+    .game-card a {
+      margin-top: auto;
+      align-self: flex-start;
+      text-decoration: none;
+      font-weight: 700;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #d4b483, #a6824f);
+    }
+    .no-results { text-align: center; color: #8a7457; grid-column: 1 / -1; padding: 30px; }
+
+    /* About & Services */
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+    }
+    .card-body { padding: 38px; }
+    .card-body h3 { color: #a7998a; margin-bottom: 14px; font-size: 1.4rem; }
+    .card-body p, .card-body li { line-height: 1.7; color: #5c4a36; font-size: 1rem; }
+    .card-body ul { padding-left: 20px; }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #665238;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 720px) {
+      nav { flex-direction: column; gap: 12px; }
+      nav ul { gap: 16px; }
+      .hero h1 { font-size: 2.4rem; }
+      .hero-box { padding: 40px 24px; }
+      section { padding: 60px 5%; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">GG Games</div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#search">Search</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+    </ul>
+  </nav>
+
+  <section id="home" class="hero">
+    <div class="glass hero-box">
+      <h1>Free Games, One Place</h1>
+      <p>Discover the best free-to-play PC and mobile games today.</p>
+      <a href="#search" class="btn">Browse Games</a>
+    </div>
+  </section>
+
+  <section id="search">
+    <h2 class="title">Search Games</h2>
+    <div class="glass search-box">
+      <input type="text" id="searchInput" class="search-input" placeholder="Search by name, platform, or genre...">
+      <div class="games-grid" id="gamesGrid"></div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="title">About GG Games</h2>
+    <div class="glass card-body">
+      <h3>Our Mission</h3>
+      <p>GG Games is a clean, easy-to-use directory of free-to-play games for PC and mobile. We do not host or distribute games. Every title links directly to its official developer or store page, so you always get the legitimate version.</p>
+    </div>
+  </section>
+
+  <section id="services">
+    <h2 class="title">Our Services</h2>
+    <div class="two-col">
+      <div class="glass card-body">
+        <h3>Game Directory</h3>
+        <p>Browse a curated list of popular free-to-play games across PC and mobile.</p>
+      </div>
+      <div class="glass card-body">
+        <h3>Smart Search</h3>
+        <p>Find games instantly by name, platform, or genre.</p>
+      </div>
+      <div class="glass card-body">
+        <h3>Official Links</h3>
+        <ul>
+          <li>Safe, direct links to official sites and stores</li>
+          
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>&copy; 2026 GG Games. All rights reserved.</footer>
+
+  <script>
+    const games = [
+      { name: "Fortnite", platforms: ["PC", "Mobile"], genre: "Battle Royale", desc: "Build, battle, and outlast 99 other players.", url: "https://www.fortnite.com" },
+      { name: "Counter-Strike 2", platforms: ["PC"], genre: "FPS", desc: "Classic tactical shooter with competitive team play.", url: "https://store.steampowered.com/app/730/CounterStrike_2/" },
+      { name: "Dota 2", platforms: ["PC"], genre: "MOBA", desc: "Deep strategy MOBA with a huge competitive scene.", url: "https://store.steampowered.com/app/570/" },
+      { name: "PUBG: Battlegrounds", platforms: ["PC"], genre: "Battle Royale", desc: "Large-scale survival battles across vast maps.", url: "https://store.steampowered.com/app/578080/" },
+      { name: "Genshin Impact", platforms: ["PC", "Mobile"], genre: "Action RPG", desc: "Explore an open world full of characters and quests.", url: "https://genshin.hoyoverse.com" },
+      { name: "Honkai: Star Rail", platforms: ["PC", "Mobile"], genre: "Turn-Based RPG", desc: "Space adventure with strategic turn-based combat.", url: "https://hsr.hoyoverse.com" },
+      { name: "Valorant", platforms: ["PC"], genre: "FPS", desc: "Tactical 5v5 shooter with unique agent abilities.", url: "https://playvalorant.com" },
+      { name: "Call of Duty: Warzone", platforms: ["PC"], genre: "Battle Royale", desc: "Free-to-play battle royale with fast gunplay.", url: "https://www.callofduty.com/warzone" },
+      { name: "Apex Legends", platforms: ["PC"], genre: "Battle Royale", desc: "Hero-based battle royale with team abilities.", url: "https://www.ea.com/games/apex-legends" },
+      { name: "Rocket League", platforms: ["PC"], genre: "Sports", desc: "Soccer played with rocket-powered cars.", url: "https://www.rocketleague.com" },
+      { name: "Warframe", platforms: ["PC"], genre: "Action Shooter", desc: "Fast-paced co-op action with ninja-like warriors.", url: "https://www.warframe.com" },
+      { name: "Brawl Stars", platforms: ["Mobile"], genre: "Multiplayer Action", desc: "Quick 3v3 brawls with dozens of characters.", url: "https://supercell.com/en/games/brawlstars" },
+      { name: "Clash Royale", platforms: ["Mobile"], genre: "Strategy", desc: "Card battles with towers, troops, and spells.", url: "https://supercell.com/en/games/clashroyale" },
+      { name: "Free Fire", platforms: ["Mobile"], genre: "Battle Royale", desc: "Short-match survival battles on mobile.", url: "https://ff.garena.com" },
+      { name: "GTA 5", platforms: ["PC"], genre: "Open World", desc: "open World game on PC .", url: "https://ankergames.net/game/grand-theft-auto-v" }
+    ];
+
+    const grid = document.getElementById("gamesGrid");
+    const searchInput = document.getElementById("searchInput");
+
+    function renderGames(list) {
+      if (list.length === 0) {
+        grid.innerHTML = '<p class="no-fucking">No games found. Try another search.</p>';
+        return;
+      }
+      grid.innerHTML = list.map(g => `
+        <div class="glass game-card">
+          <h3>${g.name}</h3>
+          <div>
+            ${g.platforms.map(p => `<span class="tag">${p}</span>`).join("")}
+            <span class="tag">${g.genre}</span>
+          </div>
+          <p>${g.desc}</p>
+          <a href="${g.url}" target="_blank" rel="noopener noreferrer">Get Official Game</a>
+        </div>
+      `).join("");
+    }
+
+    function filterGames() {
+      const q = searchInput.value.trim().toLowerCase();
+      const filtered = games.filter(g =>
+        g.name.toLowerCase().includes(q) ||
+        g.genre.toLowerCase().includes(q) ||
+        g.platforms.some(p => p.toLowerCase().includes(q))
+      );
+      renderGames(filtered);
+    }
+
+    searchInput.addEventListener("input", filterGames);
+    renderGames(games);
+  </script>
+</body>
+</html>
